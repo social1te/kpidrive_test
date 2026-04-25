@@ -11,6 +11,6 @@ abstract class AppThemes {
       ThemeColors.light(),
       ThemeTypography.light(),
     ],
-    scaffoldBackgroundColor: AppColors.charcoalBlack,
+    scaffoldBackgroundColor: AppColors.chineseBlack,
   );
 }
