@@ -11,8 +11,8 @@ class ThemeColors extends ThemeExtension<ThemeColors> {
   });
 
   const ThemeColors.light()
-    : primaryBackgroundColor = AppColors.seashellWhite,
-      secondaryBackgroundColor = AppColors.charcoalBlack,
+    : primaryBackgroundColor = AppColors.charcoalBlack,
+      secondaryBackgroundColor = AppColors.chineseBlack,
       mainGradient = AppColors.mainGradient,
       secondaryGradient = AppColors.secondaryGradient;
 

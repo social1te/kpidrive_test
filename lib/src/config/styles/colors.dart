@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 abstract class AppColors {
   const AppColors._();
 
+  static const chineseBlack = Color(0xFF121212);
   static const charcoalBlack = Color(0xFF333333);
   static const seashellWhite = Color(0xFFFAF9F5);
 
