@@ -8,9 +8,9 @@ abstract class AppThemes {
 
   static final light = ThemeData(
     extensions: [
-      ThemeColors.light(),
-      ThemeTypography.light(),
+      ThemeColors.dark(),
+      ThemeTypography.dark(),
     ],
-    scaffoldBackgroundColor: AppColors.charcoalBlack,
+    scaffoldBackgroundColor: AppColors.sensationalBlack,
   );
 }

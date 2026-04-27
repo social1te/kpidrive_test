@@ -1,6 +1,5 @@
+// theme_typography.dart
 import 'package:flutter/material.dart';
-import 'package:kpidrive_test/src/config/styles/typography.dart';
-
 
 @immutable
 class ThemeTypography extends ThemeExtension<ThemeTypography> {
@@ -19,19 +18,19 @@ class ThemeTypography extends ThemeExtension<ThemeTypography> {
     required this.interHeavy28,
   });
 
-  ThemeTypography.light([Color color = Colors.black])
-      : interRegular13 = AppTypography.interRegular13.copyWith(color: color),
-        interRegular15 = AppTypography.interRegular15.copyWith(color: color),
-        interRegular20 = AppTypography.interRegular20.copyWith(color: color),
-        interMedium17 = AppTypography.interMedium17.copyWith(color: color),
-        interSemibold15 = AppTypography.interSemibold15.copyWith(color: color),
-        interSemibold17 = AppTypography.interSemibold17.copyWith(color: color),
-        interSemibold20 = AppTypography.interSemibold20.copyWith(color: color),
-        interSemibold23 = AppTypography.interSemibold23.copyWith(color: color),
-        interBold28 = AppTypography.interBold28.copyWith(color: color),
-        interHeavy14 = AppTypography.interHeavy14.copyWith(color: color),
-        interHeavy17 = AppTypography.interHeavy14.copyWith(color: color),
-        interHeavy28 = AppTypography.interHeavy28.copyWith(color: color);
+  ThemeTypography.dark([Color color = const Color(0xFFE6E6E6)])
+      : interRegular13 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w400, fontSize: 13).copyWith(color: color),
+        interRegular15 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w400, fontSize: 15).copyWith(color: color),
+        interRegular20 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w400, fontSize: 20).copyWith(color: color),
+        interMedium17 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w500, fontSize: 17).copyWith(color: color),
+        interSemibold15 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w600, fontSize: 15).copyWith(color: color),
+        interSemibold17 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w600, fontSize: 17).copyWith(color: color),
+        interSemibold20 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w600, fontSize: 20).copyWith(color: color),
+        interSemibold23 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w600, fontSize: 23).copyWith(color: color),
+        interBold28 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w700, fontSize: 28).copyWith(color: color),
+        interHeavy14 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w800, fontSize: 14).copyWith(color: color),
+        interHeavy17 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w800, fontSize: 17).copyWith(color: color), // ✅ Исправлен баг
+        interHeavy28 = const TextStyle(fontFamily: 'inter', fontWeight: FontWeight.w800, fontSize: 28).copyWith(color: color);
 
   final TextStyle interRegular13;
   final TextStyle interRegular15;
@@ -82,22 +81,16 @@ class ThemeTypography extends ThemeExtension<ThemeTypography> {
       ThemeExtension<ThemeTypography>? other,
       double t,
       ) {
-    if (other is! ThemeTypography) {
-      return this;
-    }
-
+    if (other is! ThemeTypography) return this;
     return ThemeTypography._(
       interRegular13: TextStyle.lerp(interRegular13, other.interRegular13, t)!,
       interRegular15: TextStyle.lerp(interRegular15, other.interRegular15, t)!,
       interRegular20: TextStyle.lerp(interRegular20, other.interRegular20, t)!,
       interMedium17: TextStyle.lerp(interMedium17, other.interMedium17, t)!,
       interSemibold15: TextStyle.lerp(interSemibold15, other.interSemibold15, t)!,
-      interSemibold17:
-      TextStyle.lerp(interSemibold17, other.interSemibold17, t)!,
-      interSemibold20:
-      TextStyle.lerp(interSemibold20, other.interSemibold20, t)!,
-      interSemibold23:
-      TextStyle.lerp(interSemibold23, other.interSemibold23, t)!,
+      interSemibold17: TextStyle.lerp(interSemibold17, other.interSemibold17, t)!,
+      interSemibold20: TextStyle.lerp(interSemibold20, other.interSemibold20, t)!,
+      interSemibold23: TextStyle.lerp(interSemibold23, other.interSemibold23, t)!,
       interBold28: TextStyle.lerp(interBold28, other.interBold28, t)!,
       interHeavy14: TextStyle.lerp(interHeavy14, other.interHeavy14, t)!,
       interHeavy17: TextStyle.lerp(interHeavy17, other.interHeavy17, t)!,
@@ -105,7 +98,5 @@ class ThemeTypography extends ThemeExtension<ThemeTypography> {
     );
   }
 
-  static ThemeTypography of(BuildContext context) {
-    return Theme.of(context).extension<ThemeTypography>()!;
-  }
+  static ThemeTypography of(BuildContext context) => Theme.of(context).extension<ThemeTypography>()!;
 }
